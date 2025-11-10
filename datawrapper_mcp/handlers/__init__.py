@@ -6,6 +6,7 @@ from .export import export_chart_png
 from .publish import publish_chart
 from .retrieve import get_chart_info
 from .schema import get_chart_schema
+from .search import search_charts
 from .update import update_chart
 
 __all__ = [
@@ -15,5 +16,6 @@ __all__ = [
     "get_chart_info",
     "get_chart_schema",
     "publish_chart",
+    "search_charts",
     "update_chart",
 ]

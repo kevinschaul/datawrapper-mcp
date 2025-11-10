@@ -14,6 +14,7 @@ from .handlers import (
     get_chart_info as get_chart_info_handler,
     get_chart_schema as get_chart_schema_handler,
     publish_chart as publish_chart_handler,
+    search_charts as search_charts_handler,
     update_chart as update_chart_handler,
 )
 
@@ -180,6 +181,48 @@ async def get_chart(chart_id: str) -> str:
     try:
         result = await get_chart_info_handler({"chart_id": chart_id})
         return result[0].text if result else "Chart retrieved successfully"
+    except Exception as e:
+        return f"Error: {str(e)}"
+
+
+@mcp.tool()
+async def search_charts(
+    query: str | None = None,
+    limit: int = 100,
+    offset: int = 0,
+    order: str = "DESC",
+    orderBy: str = "lastModifiedAt",
+) -> str:
+    """⚠️ DATAWRAPPER MCP TOOL ⚠️
+    This is part of the Datawrapper MCP server integration.
+
+    ---
+
+    Search for Datawrapper charts using various filters and sorting options.
+    Returns a list of charts matching the search criteria.
+
+    Args:
+        query: Search query to filter charts by title or content (optional)
+        limit: Maximum number of results to return (default: 100)
+        offset: Number of results to skip for pagination (default: 0)
+        order: Sort order - 'ASC' or 'DESC' (default: 'DESC')
+        orderBy: Field to sort by - 'createdAt', 'lastModifiedAt', or 'publishedAt' (default: 'lastModifiedAt')
+
+    Returns:
+        List of matching charts with their metadata including ID, title, type, dates, and URLs
+    """
+    try:
+        args: dict[str, Any] = {
+            "limit": limit,
+            "offset": offset,
+            "order": order,
+            "orderBy": orderBy,
+        }
+        if query is not None:
+            args["query"] = query
+
+        result = await search_charts_handler(args)
+        return result[0].text if result else "Search completed successfully"
     except Exception as e:
         return f"Error: {str(e)}"
 
